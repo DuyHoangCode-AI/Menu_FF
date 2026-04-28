@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tâm Ảo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;           /* trong suốt */
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .crosshair {
+      position: relative;
+      width: 40px;                       /* kích thước tâm */
+      height: 40px;
+    }
+    .crosshair::before,
+    .crosshair::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);   /* màu trắng, có thể đổi thành đỏ, xanh... */
+      box-shadow: 0 0 8px rgba(255,0,0,0.8);
+    }
+    .crosshair::before {                 /* đường ngang */
+      top: 50%;
+      left: -20px;
+      width: 80px;
+      height: 2px;
+    }
+    .crosshair::after {                  /* đường dọc */
+      left: 50%;
+      top: -20px;
+      width: 2px;
+      height: 80px;
+    }
+    .center-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      background: red;
+      border-radius: 50%;
+      box-shadow: 0 0 10px red;
+    }
+  </style>
+</head>
+<body>
+  <div class="crosshair">
+    <div class="center-dot"></div>
+  </div>
+</body>
+</html>
